@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dev Converter</title>
+
+  <!-- FONTES -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Coming+Soon&family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+  
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="./CSS/reset.css" />
+  <link rel="stylesheet" href="./CSS/header.css" />
+  <link rel="stylesheet" href="./CSS/footer.css" />
+  <link rel="stylesheet" href="./CSS/main.css" />
+  
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>Dev Converter</h1>
+    </header>
+
+    <main>
+      <section>
+        <h2>Conversor de Moedas</h2>
+        <form id="converter-form">
+          <label for="valor">Valor (R$):</label>
+          <input type="number" id="valor" name="valor" required placeholder="Digite o valor em real" />
+
+          <div class="form-group">
+            <select id="moeda" name="moeda" required>
+              <option value="" disabled selected></option> <!-- Adicione esta linha -->
+              <option value="dolar">Dólar</option>
+              <option value="euro">Euro</option>
+              <option value="libra">Libra</option>
+            </select>
+            <label for="moeda">Converter para:</label>
+          </div>
+          <button type="submit">Converter</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Resultado</h2>
+        <p id="resultado"></p>
+      </section>
+          
+
+      <section>
+        <h2>Sobre o Projeto</h2>
+        <p>Este projeto é um exemplo simples de um conversor de moedas utilizando HTML5, CSS e JavaScript. Ele permite que o usuário insira um valor em real e converta para outra moeda com base em taxas predefinidas.</p>
+
+        <h2>Como Funciona</h2>
+        <p>O usuário informa um valor e escolhe a moeda desejada. O JavaScript calcula e exibe o resultado com base na taxa de câmbio configurada no código.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Desenvolvido por <a href="#">Seu Nome</a></p>
+      <p>&copy; 2023 Dev Converter. Todos os direitos reservados.</p>
+
+      <aside>
+        <h3>Links Úteis</h3>
+        <ul>
+          <li><a href="https://www.exemplo.com">Exemplo de Link 1</a></li>
+          <li><a href="https://www.exemplo2.com">Exemplo de Link 2</a></li>
+          <li><a href="https://www.exemplo3.com">Exemplo de Link 3</a></li>
+        </ul>
+        <h3>Contato</h3>
+        <p>Para mais informações, entre em contato pelo email: <a href="mailto:
+        <div class="footer">
+      <p>Desenvolvido por <a href="#">Seu Nome</a></p>
+      <kbd>&copy; 2023 Dev Converter. Todos os direitos reservados.</kbd>
+      
+
+        <h3>Redes Sociais</h3>
+        <ul>
+          <li><a href="https://www.facebook.com">Facebook</a></li>
+          <li><a href="https://www.twitter.com">Twitter</a></li>
+          <li><a href="https://www.instagram.com">Instagram</a></li>
+          <li><a href="https://www.linkedin.com">LinkedIn</a></li>
+        </ul>
+
+        <h4>Contato</h4>
+        <ul>
+          <li>Email: <a href="mailto:seuemail@exemplo.com">seuemail@exemplo.com</a></li>
+        </ul>
+      </aside>
+    </footer>
+  </div>
+  <!-- JavaScript -->
+  <script src="./JS/script.js"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+
+  <script>
+    // Script para conversão de moedas
+    // Este script converte valores de real para outras moedas com base em taxas predefinidas.
+    document.getElementById('converter-form').addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const valor = parseFloat(document.getElementById('valor').value);
+      const moeda = document.getElementById('moeda').value;
+      let resultado;
+
+      switch (moeda) {
+        case 'dolar':
+          resultado = valor * 5.25;
+          break;
+        case 'euro':
+          resultado = valor * 6.00;
+          break;
+        case 'libra':
+          resultado = valor * 7.00;
+          break;
+        default:
+          resultado = 'Moeda não reconhecida';
+      }
+      if (isNaN(resultado)) {
+        resultado = 'Por favor, insira um valor válido.';
+      }
+      else if (resultado < 0) {
+        resultado = 'O valor não pode ser negativo.';
+      }
+      else if (resultado === 0) {
+        resultado = 'O valor convertido é zero.';
+      }
+      else if (resultado > 1000000) {
+        resultado = 'O valor convertido é muito alto.';
+      }
+      else if (resultado < 0.01) {
+        resultado = 'O valor convertido é muito baixo.';
+      }
+      else if (resultado > 1000000) {
+        resultado = 'O valor convertido é muito alto.';
+      }
+      else if (resultado < 0.01) {
+        resultado = 'O valor convertido é muito baixo.';
+      }
+      else if (resultado === Infinity) {
+        resultado = 'O valor convertido é infinito.';
+      }
+      else if (resultado === -Infinity) {
+        resultado = 'O valor convertido é negativo infinito.';
+      }
+      else if (resultado === null) {
+        resultado = 'O valor convertido é nulo.';
+      }
+      else if (resultado === undefined) {
+        resultado = 'O valor convertido é indefinido.';
+      }
+      else if (resultado === '') {
+        resultado = 'O valor convertido está vazio.';
+      }
+      else if (resultado === ' ') {
+        resultado = 'O valor convertido é um espaço em branco.';
+      }
+      else if (resultado === '') {
+        resultado = 'O valor convertido é uma string vazia.';
+      }
+      else if (resultado === true) {
+        resultado = 'O valor convertido é verdadeiro.';
+      }
+      else if (resultado === false) {
+        resultado = 'O valor convertido é falso.';
+      }
+
+      else if (resultado === NaN) {
+        resultado = 'O valor convertido não é um número.';
+      }
+      else if (resultado === 0) {
+        resultado = 'O valor convertido é zero.';
+      }
+      else if (resultado === 1) {
+        resultado = 'O valor convertido é um.';
+      }
+      else if (resultado === 2) {
+        resultado = 'O valor convertido é dois.';
+      }
+      else if (resultado === 3) {
+        resultado = 'O valor convertido é três.';
+      }
+      else if (resultado === 4) {
+        resultado = 'O valor convertido é quatro.';
+      }
+      else if (resultado === 5) {
+        resultado = 'O valor convertido é cinco.';
+      }
+      else if (resultado === 6) {
+        resultado = 'O valor convertido é seis.';
+      }
+      else if (resultado === 7) {
+        resultado = 'O valor convertido é sete.';
+      }
+      else if (resultado === 8) {
+        resultado = 'O valor convertido é oito.';
+      }
+      else if (resultado === 9) {
+        resultado = 'O valor convertido é nove.';
+      }
+      else if (resultado === 10) {
+        resultado = 'O valor convertido é dez.';
+      }
+      else if (resultado === 11) {
+        resultado = 'O valor convertido é onze.';
+      }
+      else if (resultado === 12) {
+        resultado = 'O valor convertido é doze.';
+      }
+      else if (resultado === 13) {
+        resultado = 'O valor convertido é treze.';
+      }
+      else if (resultado === 14) {
+        resultado = 'O valor convertido é quatorze.';
+      }
+      else if (resultado === 15) {
+        resultado = 'O valor convertido é quinze.';
+      }
+      else if (resultado === 16) {
+        resultado = 'O valor convertido é dezesseis.';
+      }
+      else if (resultado === 17) {
+        resultado = 'O valor convertido é dezessete.';
+      }
+      else if (resultado === 18) {
+        resultado = 'O valor convertido é dezoito.';
+      }
+      else if (resultado === 19) {
+        resultado = 'O valor convertido é dezenove.';
+      }
+      else if (resultado === 20) {
+        resultado = 'O valor convertido é vinte.';
+      }
+      animationFrame(() => {
+        document.getElementById('resultado').innerText = `Resultado: R$ ${resultado.toFixed(2)}`;
+      });
+
+      document.getElementById('resultado').innerText = `Resultado: R$ ${resultado.toFixed(2)}`;
+    });
+    
+  </script>
+  <script src="./script.js"></script>
+</body>
+</html>
